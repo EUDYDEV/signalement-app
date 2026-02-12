@@ -1,0 +1,65 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Detail plainte</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <div class="row-space">
+        <h1>Detail plainte #{{ complaint.id }}</h1>
+        <a class="btn btn-ghost" href="{{ url_for('admin_complaints') }}">Retour liste</a>
+      </div>
+
+      <div class="detail-grid">
+        <p><strong>Code:</strong> {{ complaint.code }}</p>
+        <p><strong>Date:</strong> {{ complaint.created_at }}</p>
+        <p><strong>Statut:</strong> {{ complaint.status }}</p>
+        <p><strong>Nature:</strong> {{ complaint.nature }}</p>
+        <p><strong>Anonyme:</strong> {{ "Oui" if complaint.is_anonymous else "Non" }}</p>
+        <p><strong>Nom:</strong> {{ complaint.full_name or "-" }}</p>
+        <p><strong>Service/Role:</strong> {{ complaint.service_role or "-" }}</p>
+        <p><strong>Contact:</strong> {{ complaint.contact or "-" }}</p>
+        <p><strong>Date/Lieu:</strong> {{ complaint.date_lieu or "-" }}</p>
+        <p><strong>Personnes impliquees:</strong> {{ complaint.persons or "-" }}</p>
+      </div>
+
+      <h3>Description</h3>
+      <pre class="description-box">{{ complaint.description }}</pre>
+
+      <h3>Pieces jointes</h3>
+      <ul class="file-list">
+        {% for a in attachments %}
+          <li>
+            {{ a.filename }} ({{ a.uploaded_at }})
+            <a href="{{ url_for('admin_download_attachment', attachment_id=a.id) }}">Telecharger</a>
+          </li>
+        {% else %}
+          <li>Aucune piece jointe.</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Changer le statut</h3>
+      <form method="post" action="{{ url_for('admin_update_status', complaint_id=complaint.id) }}" class="row-inline">
+        <select name="status" required>
+          {% for s in status_options %}
+            <option value="{{ s }}" {% if complaint.status == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn btn-primary" type="submit">Mettre a jour</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

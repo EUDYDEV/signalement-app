@@ -1,0 +1,22 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Signalement - Accueil</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container center-page">
+    <section class="card hero">
+      <p class="legal-banner">Demo: ne pas saisir de donnees sensibles.</p>
+      <h1>Plateforme de signalement</h1>
+      <p class="subtitle">MVP demo - depot et suivi de plainte</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-xl" href="{{ url_for('complaint_new') }}">Deposer une plainte</a>
+        <a class="btn btn-secondary btn-xl" href="{{ url_for('track_page') }}">Suivre ma plainte</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

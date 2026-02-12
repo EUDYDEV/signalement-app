@@ -1,0 +1,89 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deposer une plainte</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <p class="legal-banner">Demo: ne pas saisir de donnees sensibles.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if tracking_code %}
+      <section class="card confirmation">
+        <h1>Plainte enregistree</h1>
+        <p>Conservez ce code de suivi:</p>
+        <div class="tracking-code">{{ tracking_code }}</div>
+        <a class="btn btn-primary" href="{{ url_for('track_page') }}">Suivre ma plainte</a>
+        <a class="btn btn-ghost" href="{{ url_for('complaint_new') }}">Deposer une autre plainte</a>
+      </section>
+    {% else %}
+      <section class="card">
+        <h1>Deposer une plainte</h1>
+        <form action="{{ url_for('complaint_new') }}" method="post" enctype="multipart/form-data" class="form-grid">
+          <label class="checkbox-line">
+            <input type="checkbox" name="is_anonymous">
+            Depot anonyme
+          </label>
+
+          <label>Nom complet
+            <input type="text" name="full_name" maxlength="120" placeholder="Nom Prenom">
+          </label>
+
+          <label>Service / role
+            <input type="text" name="service_role" maxlength="120" placeholder="Service concerne">
+          </label>
+
+          <label>Contact (email/telephone)
+            <input type="text" name="contact" maxlength="120" placeholder="Optionnel si anonyme">
+          </label>
+
+          <label>Nature de la plainte*
+            <input type="text" name="nature" maxlength="120" required>
+          </label>
+
+          <label>Date et lieu des faits
+            <input type="text" name="date_lieu" maxlength="180" placeholder="JJ/MM/AAAA - Lieu">
+          </label>
+
+          <label>Personnes impliquees
+            <textarea name="persons" maxlength="500" rows="3"></textarea>
+          </label>
+
+          <label>Description complete*
+            <textarea name="description" maxlength="5000" rows="6" required></textarea>
+          </label>
+
+          <label>Pieces justificatives (pdf/jpg/png, max 3 fichiers, 5MB chacun)
+            <input type="file" name="attachments" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+          </label>
+
+          <label class="checkbox-line">
+            <input type="checkbox" name="declaration_honneur" required>
+            Je certifie l'exactitude des informations (declaration sur l'honneur).*
+          </label>
+
+          <label class="checkbox-line">
+            <input type="checkbox" name="data_protection" required>
+            J'accepte le traitement des donnees pour cette demo (protection des donnees).*
+          </label>
+
+          <div class="row-actions">
+            <button class="btn btn-primary" type="submit">Envoyer la plainte</button>
+            <a class="btn btn-ghost" href="{{ url_for('home') }}">Retour</a>
+          </div>
+        </form>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Liste plaintes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="row-space">
+        <h1>Liste des plaintes</h1>
+        <form method="post" action="{{ url_for('admin_logout') }}">
+          <button class="btn btn-ghost" type="submit">Deconnexion</button>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Code</th>
+              <th>Date</th>
+              <th>Nature</th>
+              <th>Statut</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in complaints %}
+            <tr>
+              <td>{{ c.id }}</td>
+              <td>{{ c.code }}</td>
+              <td>{{ c.created_at }}</td>
+              <td>{{ c.nature }}</td>
+              <td><span class="status-pill">{{ c.status }}</span></td>
+              <td><a class="btn btn-secondary btn-sm" href="{{ url_for('admin_complaint_detail', complaint_id=c.id) }}">Ouvrir</a></td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6">Aucune plainte enregistree.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

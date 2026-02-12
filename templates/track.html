@@ -1,0 +1,25 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Suivi de plainte</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="container">
+    <p class="legal-banner">Demo: ne pas saisir de donnees sensibles.</p>
+
+    <section class="card">
+      <h1>Suivre ma plainte</h1>
+      <form id="track-form" class="row-inline">
+        <input id="track-code" name="code" type="text" placeholder="Ex: ALR-XXXXXXXXXX" required>
+        <button class="btn btn-primary" type="submit">Verifier</button>
+      </form>
+      <div id="track-result" class="result-box"></div>
+      <a class="btn btn-ghost" href="{{ url_for('home') }}">Retour accueil</a>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
